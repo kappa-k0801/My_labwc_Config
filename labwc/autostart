@@ -1,0 +1,16 @@
+#!/bin/sh
+
+systemctl --user start dbus-broker
+systemctl --user start gvfs-daemon
+systemctl --user start dconf
+systemctl --user start oo7-daemon
+systemctl --user start flatpak-portal
+systemctl --user start xdg-document-portal
+
+/usr/libexec/xdg-desktop-portal &
+/usr/libexec/xdg-desktop-portal-gnome &
+
+/usr/bin/swaybg -c 282828 -m solid_color &
+/usr/bin/swayidle -w timeout 1800 'gtklock' &
+/usr/bin/mako &
+/usr/bin/fcitx5 -d &

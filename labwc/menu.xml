@@ -1,0 +1,33 @@
+<openbox_menu>
+
+<menu id="root-menu">
+  <item label="재설정">
+    <action name="Reconfigure" />
+  </item>
+  <item label="로그아웃">
+    <action name="If">
+      <prompt message="로그아웃 하시겠습니까?" />
+      <then>
+        <action name="Exit" />
+      </then>
+    </action>
+  </item>
+  <item label="재부팅">
+    <action name="If">
+      <prompt message="시스템을 재부팅 하시겠습니까?" />
+      <then>
+        <action name="Execute" command="systemctl reboot" />
+      </then>
+    </action>
+  </item>
+  <item label="종료">
+    <action name="If">
+      <prompt message="시스템을 종료하시겠습니까?" />
+      <then>
+        <action name="Execute" command="systemctl poweroff" />
+      </then>
+    </action>
+  </item>
+</menu>
+
+</openbox_menu>

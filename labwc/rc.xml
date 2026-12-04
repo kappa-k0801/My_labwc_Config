@@ -1,0 +1,115 @@
+<labwc_config>
+
+  <core>
+    <hdr>yes</hdr>
+    <promptCommand>labnag --message "%m" -Z "취소" -Z " 예 " --font "Inter 24" --background-color "e01b24" --text-color "ffffff" --button-background-color "541c23" --button-gap 6 --timeout 60</promptCommand>
+  </core>
+
+  <desktops number="2" />
+
+  <theme>
+    <font name="Inter" size="16" />
+  </theme>
+
+  <keyboard>
+    <default />
+    <keybind key="W-Return">
+      <action name="Execute" command="ptyxis -s" />
+    </keybind>
+    <keybind key="W-a">
+			<action name="Execute" command="rofi_launcher.sh" />
+    </keybind>
+    <keybind key="W-q">
+      <action name="Execute" command="labwc-prompt.sh" />
+    </keybind>
+    <keybind key="W-s">
+      <action name="ShowMenu" menu="client-list-combined-menu" />
+    </keybind>
+    <keybind key="W-o">
+      <action name="ShowMenu" menu="client-menu" atCursor="no" />
+    </keybind>
+    <keybind key="W-F1">
+      <action name="GoToDesktop" to="1" />
+    </keybind>
+    <keybind key="W-F2">
+      <action name="GoToDesktop" to="2" />
+    </keybind>
+    <keybind key="W-Insert">
+      <action name="AutoPlace" policy="center" />
+    </keybind>
+    <keybind key="Print">
+	    <action name="Execute" command="sh -c 'grim $(xdg-user-dir PICTURES)/screenshot-$(date +'%y%m%d%H%m%S').png'" />
+    </keybind>
+    <keybind key="W-f">
+      <action name="ToggleFullscreen" />
+    </keybind>
+    <keybind key="W-k">
+      <action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" />
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+" />
+    </keybind>
+    <keybind key="W-m">
+      <action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" />
+    </keybind>
+  </keyboard>
+
+  <mouse>
+    <default />
+    <doubleClickTime>300</doubleClickTime>
+    <context name="all">
+      <mousebind button="W-Middle" action="Press">
+        <action name="ShowMenu" menu="client-list-combined-menu" />
+      </mousebind>
+      <mousebind button="W-Extra" action="Press">
+        <action name="GoToDesktop" to="left" />
+      </mousebind>
+      <mousebind button="W-Side" action="Press">
+        <action name="GoToDesktop" to="right" />
+      </mousebind>
+    </context>
+    <context name="Root">
+      <mousebind button="Left" action="Press">
+        <action name="None" />
+      </mousebind>
+      <mousebind button="Middle" action="Press">
+        <action name="None" />
+      </mousebind>
+      <mousebind button="Right" action="Press">
+        <action name="None" />
+      </mousebind>
+      <mousebind button="W-Right" action="Press">
+        <action name="ShowMenu" menu="root-menu" />
+      </mousebind>
+      <mousebind direction="Up" action="Scroll">
+        <action name="None" />
+      </mousebind>
+      <mousebind direction="Down" action="Scroll">
+        <action name="None" />
+      </mousebind>
+      <mousebind direction="W-Up" action="Scroll">
+        <action name="PreviousWindow" workspace="current" output="all" identifier="all" />
+      </mousebind>
+      <mousebind direction="W-Down" action="Scroll">
+        <action name="NextWindow" workspace="current" output="all" identifier="all" />
+      </mousebind>
+    </context>
+    <context name="Frame">
+      <mousebind button="W-C-Left" action="Click">
+        <action name="Iconify" />
+      </mousebind>
+      <mousebind button="W-Left" action="DoubleClick">
+        <action name="ToggleMaximize" />
+	<action name="Focus" />
+	<action name="Raise" />
+      </mousebind>
+      <mousebind button="W-C-Middle" action="Press">
+        <action name="Close" />
+      </mousebind>
+      <mousebind button="W-C-Right" action="Press">
+        <action name="ShowMenu" menu="client-menu" atCursor="no" />
+      </mousebind>
+    </context>
+  </mouse>
+
+</labwc_config>
