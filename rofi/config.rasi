@@ -1,0 +1,10 @@
+configuration {
+	font: "Inter 16";
+	modes: [ combi ];
+	combi-modes: [ window, drun, run ];
+	hover-select: true;
+	me-select-entry: "MousePrimary";
+	me-accept-entry: "!MousePrimary";
+}
+
+@theme "full_app_list"
