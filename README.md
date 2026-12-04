@@ -1,2 +1,2 @@
 # Requirements
-labwc + mako + swaybg + swayidl + gtklock + rofi + grim
+labwc + mako + swaybg + swayidle + gtklock + rofi + grim
